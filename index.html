@@ -11,6 +11,7 @@
     <style>
         /* ─── TOKENS ─── */
         :root {
+            --topbar-h:      38px;
             --bg-deep:       #070E06;
             --bg-dark:       #0C1A0B;
             --bg-section:    #0F1E0E;
@@ -47,10 +48,12 @@
         /* ─── TYPOGRAPHY ─── */
         h1, h2, h3, .serif { font-family:'Cormorant Garamond', serif; }
 
-        /* ─── KEYFRAMES ─── */
+        /* ════════════════════════════
+           KEYFRAMES
+        ════════════════════════════ */
         @keyframes fadeUp {
             from { opacity:0; transform:translateY(36px); }
-            to   { opacity:1; transform:translateY(0);    }
+            to   { opacity:1; transform:translateY(0); }
         }
         @keyframes fadeIn {
             from { opacity:0; } to { opacity:1; }
@@ -63,11 +66,36 @@
         }
         @keyframes waPulse {
             0%,100% { box-shadow:0 0 0 0 rgba(37,211,102,0.5); }
-            60%     { box-shadow:0 0 0 14px rgba(37,211,102,0);  }
+            60%     { box-shadow:0 0 0 14px rgba(37,211,102,0); }
         }
         @keyframes leafDrift {
             0%,100% { transform:translateY(0) rotate(-3deg); }
             50%     { transform:translateY(-12px) rotate(2deg); }
+        }
+        /* Animal animations */
+        @keyframes pawFloat {
+            0%          { opacity:0; transform:translateY(16px) scale(0.85); }
+            18%, 72%    { opacity:1; transform:translateY(0) scale(1); }
+            100%        { opacity:0; transform:translateY(-18px) scale(0.9); }
+        }
+        @keyframes dogBob {
+            0%,100% { transform:translateY(0) scaleX(1); }
+            25%     { transform:translateY(-10px) scaleX(1.02); }
+            75%     { transform:translateY(-5px) scaleX(0.99); }
+        }
+        @keyframes catSway {
+            0%,100% { transform:translateY(0) rotate(-1.5deg); }
+            50%     { transform:translateY(-8px) rotate(1.5deg); }
+        }
+        @keyframes birdFly {
+            0%   { transform:translateX(-200px) translateY(25px); opacity:0; }
+            8%   { opacity:0.55; }
+            90%  { opacity:0.55; }
+            100% { transform:translateX(calc(100vw + 220px)) translateY(-35px); opacity:0; }
+        }
+        @keyframes birdFlap {
+            0%,100% { d:path("M45 20 C33 7 10 9 0 15 C14 17 30 19 45 20 C60 19 76 17 90 15 C80 9 57 7 45 20Z M45 20 C38 27 42 35 45 31 C48 35 52 27 45 20Z"); }
+            50%     { d:path("M45 20 C33 13 10 18 0 24 C14 20 30 21 45 20 C60 21 76 20 90 24 C80 18 57 13 45 20Z M45 20 C38 27 42 35 45 31 C48 35 52 27 45 20Z"); }
         }
 
         /* ─── REVEAL ─── */
@@ -78,18 +106,50 @@
         .reveal.on { opacity:1; transform:translateY(0); }
 
         /* ════════════════════════════
+           TOP BAR
+        ════════════════════════════ */
+        #topbar {
+            position:fixed; top:0; left:0; right:0;
+            z-index:600;
+            height:var(--topbar-h);
+            background:#030A02;
+            border-bottom:1px solid rgba(201,163,86,0.12);
+            display:flex; align-items:center;
+        }
+        .topbar-wrap {
+            max-width:1320px; margin:0 auto; padding:0 4rem;
+            width:100%;
+            display:flex; align-items:center; justify-content:flex-end;
+            gap:2rem;
+        }
+        .topbar-item {
+            display:inline-flex; align-items:center; gap:.5rem;
+            font-size:.68rem; letter-spacing:.09em;
+            color:var(--cream-dim); text-decoration:none;
+            transition:color .25s;
+            white-space:nowrap;
+        }
+        .topbar-item:hover { color:var(--gold); }
+        .topbar-item svg { opacity:.55; flex-shrink:0; }
+        .topbar-sep {
+            width:1px; height:14px;
+            background:rgba(201,163,86,0.2);
+        }
+
+        /* ════════════════════════════
            NAV
         ════════════════════════════ */
         #nav {
-            position:fixed; top:0; left:0; right:0; z-index:500;
+            position:fixed; top:var(--topbar-h); left:0; right:0;
+            z-index:500;
             display:flex; justify-content:space-between; align-items:center;
-            padding:2rem 5rem;
+            padding:1.8rem 5rem;
             transition:padding .4s, background .4s, border-color .4s;
             border-bottom:1px solid transparent;
         }
         #nav.scrolled {
             padding:1rem 5rem;
-            background:rgba(6,12,5,0.92);
+            background:rgba(6,12,5,0.95);
             backdrop-filter:blur(24px);
             border-color:var(--border);
         }
@@ -97,16 +157,74 @@
             font-family:'Cormorant Garamond', serif;
             font-size:1.65rem; font-weight:600;
             color:var(--cream); text-decoration:none;
-            letter-spacing:.06em;
+            letter-spacing:.06em; z-index:2;
         }
         .nav-logo em { font-style:italic; color:var(--gold); }
-        .nav-links { display:flex; gap:2.8rem; list-style:none; }
+
+        /* Desktop links */
+        .nav-links {
+            display:flex; gap:2.8rem; list-style:none;
+        }
         .nav-links a {
             color:var(--cream-dim); text-decoration:none;
             font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
             transition:color .3s;
         }
         .nav-links a:hover { color:var(--gold); }
+
+        /* Hamburger button */
+        .nav-toggle {
+            display:none;
+            background:none; border:none; cursor:pointer;
+            width:28px; height:22px; position:relative; z-index:2;
+            flex-direction:column; justify-content:space-between;
+        }
+        .nav-toggle span {
+            display:block; width:100%; height:1.5px;
+            background:var(--cream);
+            transition:transform .35s ease, opacity .35s ease;
+            transform-origin:center;
+        }
+        .nav-toggle.open span:nth-child(1) {
+            transform:translateY(10px) rotate(45deg);
+        }
+        .nav-toggle.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .nav-toggle.open span:nth-child(3) {
+            transform:translateY(-10px) rotate(-45deg);
+        }
+
+        /* Mobile dropdown */
+        .nav-mobile {
+            position:fixed;
+            top:calc(var(--topbar-h) + 60px);
+            left:0; right:0;
+            background:rgba(5,10,4,0.98);
+            backdrop-filter:blur(24px);
+            border-bottom:1px solid var(--border);
+            padding:2.5rem 2.5rem;
+            display:flex; flex-direction:column; gap:1.8rem;
+            list-style:none;
+            transform:translateY(-110%);
+            opacity:0;
+            transition:transform .4s ease, opacity .4s ease;
+            pointer-events:none;
+            z-index:490;
+        }
+        .nav-mobile.open {
+            transform:translateY(0);
+            opacity:1;
+            pointer-events:all;
+        }
+        .nav-mobile a {
+            color:var(--cream); text-decoration:none;
+            font-family:'Cormorant Garamond', serif;
+            font-size:1.8rem; font-weight:400;
+            letter-spacing:.04em;
+            transition:color .3s;
+            border-bottom:1px solid var(--border);
+            padding-bottom:1rem;
+        }
+        .nav-mobile a:hover { color:var(--gold); }
 
         /* ════════════════════════════
            HERO
@@ -115,10 +233,11 @@
             position:relative; min-height:100vh;
             display:flex; flex-direction:column;
             justify-content:center; align-items:center; text-align:center;
-            padding:0 2rem; overflow:hidden;
+            padding:0 2rem;
+            padding-top:calc(var(--topbar-h) + 80px);
+            overflow:hidden;
         }
 
-        /* Layered atmospheric background */
         .hero-bg {
             position:absolute; inset:0;
             background:
@@ -127,32 +246,63 @@
                 radial-gradient(ellipse 35% 25% at 85% 15%, rgba(201,163,86,.07) 0%, transparent 55%),
                 linear-gradient(160deg, #030A02 0%, #070E06 35%, #0C1A0B 70%, #101C0F 100%);
         }
-
-        /* Dot-grid texture */
         .hero-bg::before {
-            content:'';
-            position:absolute; inset:0;
-            background-image:radial-gradient(circle, rgba(201,163,86,.08) 1px, transparent 1px);
+            content:''; position:absolute; inset:0;
+            background-image:radial-gradient(circle, rgba(201,163,86,.07) 1px, transparent 1px);
             background-size:44px 44px;
         }
 
-        /* Decorative botanical shape */
-        .hero-leaf {
-            position:absolute;
-            width:520px; height:520px;
-            border-radius:50% 30% 60% 40% / 40% 60% 30% 50%;
-            border:1px solid rgba(201,163,86,.06);
-            top:50%; left:50%;
-            transform:translate(-50%,-50%);
-            animation:leafDrift 8s ease-in-out infinite;
-            pointer-events:none;
-        }
-        .hero-leaf:nth-child(2) {
-            width:700px; height:700px;
-            border-color:rgba(201,163,86,.04);
-            animation-delay:-3s; animation-duration:11s;
+        /* ── ANIMATED ANIMALS ── */
+        .hero-animals {
+            position:absolute; inset:0;
+            pointer-events:none; overflow:hidden; z-index:0;
         }
 
+        /* Paw prints */
+        .h-paw {
+            position:absolute;
+            color:var(--gold);
+            opacity:0;
+        }
+        .h-paw svg { display:block; }
+        .h-paw:nth-child(1)  { top:12%; left:7%;   width:34px; animation:pawFloat 7s ease-in-out 0s   infinite; transform:rotate(20deg);  }
+        .h-paw:nth-child(2)  { top:24%; left:20%;  width:22px; animation:pawFloat 7s ease-in-out 1.4s infinite; transform:rotate(-12deg); }
+        .h-paw:nth-child(3)  { top:40%; left:4%;   width:28px; animation:pawFloat 7s ease-in-out 2.8s infinite; transform:rotate(35deg);  }
+        .h-paw:nth-child(4)  { top:55%; left:16%;  width:18px; animation:pawFloat 7s ease-in-out 4.2s infinite; transform:rotate(-5deg);  }
+        .h-paw:nth-child(5)  { top:10%; right:8%;  width:38px; animation:pawFloat 7s ease-in-out 0.7s infinite; transform:rotate(-22deg); }
+        .h-paw:nth-child(6)  { top:27%; right:6%;  width:24px; animation:pawFloat 7s ease-in-out 2.1s infinite; transform:rotate(15deg);  }
+        .h-paw:nth-child(7)  { top:44%; right:15%; width:30px; animation:pawFloat 7s ease-in-out 3.5s infinite; transform:rotate(-30deg); }
+        .h-paw:nth-child(8)  { top:62%; right:9%;  width:20px; animation:pawFloat 7s ease-in-out 4.9s infinite; transform:rotate(8deg);   }
+        .h-paw:nth-child(9)  { top:70%; left:38%;  width:16px; animation:pawFloat 7s ease-in-out 5.6s infinite; transform:rotate(50deg);  }
+        .h-paw:nth-child(10) { top:78%; right:30%; width:26px; animation:pawFloat 7s ease-in-out 1.05s infinite; transform:rotate(-18deg);}
+
+        /* Dog */
+        .h-dog {
+            position:absolute; bottom:48px; left:4%;
+            width:130px; color:var(--cream); opacity:0.09;
+            animation:dogBob 4.5s ease-in-out infinite;
+        }
+
+        /* Cat */
+        .h-cat {
+            position:absolute; bottom:44px; right:4%;
+            width:108px; color:var(--cream); opacity:0.09;
+            animation:catSway 5.5s ease-in-out infinite;
+        }
+
+        /* Birds */
+        .h-bird {
+            position:absolute; top:18%; left:0;
+            width:64px; color:var(--gold); opacity:0;
+            animation:birdFly 22s ease-in-out 2s infinite;
+        }
+        .h-bird-2 {
+            position:absolute; top:28%; left:0;
+            width:44px; color:var(--gold); opacity:0;
+            animation:birdFly 22s ease-in-out 12s infinite;
+        }
+
+        /* ── HERO CONTENT ── */
         .hero-content { position:relative; z-index:1; }
 
         .hero-eyebrow {
@@ -161,13 +311,12 @@
             color:var(--gold); margin-bottom:2rem;
             opacity:0; animation:fadeUp .9s ease .3s forwards;
         }
-        .hero-eyebrow::before,
-        .hero-eyebrow::after {
+        .hero-eyebrow::before, .hero-eyebrow::after {
             content:''; width:30px; height:1px; background:var(--gold-dim);
         }
 
         .hero-title {
-            font-size:clamp(5rem, 14vw, 13rem);
+            font-size:clamp(4rem, 13vw, 12rem);
             font-weight:300; line-height:.88;
             color:var(--cream); letter-spacing:-.03em;
             margin-bottom:1.8rem;
@@ -177,7 +326,7 @@
 
         .hero-tagline {
             font-family:'Cormorant Garamond', serif;
-            font-size:clamp(1.15rem, 2.4vw, 1.75rem);
+            font-size:clamp(1.1rem, 2.4vw, 1.75rem);
             font-weight:300; font-style:italic;
             color:var(--cream-dim); max-width:560px; margin:0 auto 3.5rem;
             opacity:0; animation:fadeUp .9s ease .7s forwards;
@@ -238,8 +387,7 @@
             font-weight:400; color:var(--cream); line-height:1.05;
         }
         .section-rule {
-            width:48px; height:1px; background:var(--gold);
-            margin-top:1.8rem;
+            width:48px; height:1px; background:var(--gold); margin-top:1.8rem;
         }
 
         /* ════════════════════════════
@@ -251,33 +399,24 @@
             position:relative;
         }
         #services::before {
-            content:''; position:absolute; top:0; left:0; right:0;
-            height:1px;
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
             background:linear-gradient(to right, transparent, var(--gold-dim), transparent);
         }
-
         .services-header { margin-bottom:4.5rem; }
-
         .services-grid {
             display:grid;
             grid-template-columns:repeat(3, 1fr);
             gap:1.25rem;
         }
-
-        /* Asymmetric spans */
         .svc-card:nth-child(1) { grid-column:span 2; }
         .svc-card:nth-child(6) { grid-column:span 2; }
-
         .svc-card {
-            background:var(--bg-card);
-            border:1px solid var(--border);
+            background:var(--bg-card); border:1px solid var(--border);
             padding:2.4rem 2.5rem;
             position:relative; overflow:hidden;
-            transition:transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+            transition:transform .4s, border-color .4s, box-shadow .4s;
             cursor:default;
         }
-
-        /* Glow on hover */
         .svc-card::before {
             content:''; position:absolute; inset:0;
             background:radial-gradient(ellipse at 0% 0%, rgba(201,163,86,.09), transparent 65%);
@@ -289,11 +428,7 @@
             box-shadow:0 24px 64px rgba(0,0,0,.45), 0 0 48px rgba(201,163,86,.04);
         }
         .svc-card:hover::before { opacity:1; }
-
-        .svc-icon {
-            font-size:1.8rem; display:block;
-            margin-bottom:1.6rem;
-        }
+        .svc-icon { font-size:1.8rem; display:block; margin-bottom:1.6rem; }
         .svc-name {
             font-size:1.55rem; font-weight:500;
             color:var(--cream); margin-bottom:.7rem;
@@ -305,26 +440,18 @@
         .svc-accent {
             position:absolute; bottom:1.6rem; right:1.6rem;
             width:28px; height:1px; background:var(--gold-dim);
-            transition:width .4s ease, background .4s;
+            transition:width .4s, background .4s;
         }
         .svc-card:hover .svc-accent { width:52px; background:var(--gold); }
 
         /* ════════════════════════════
            HOURS
         ════════════════════════════ */
-        #hours {
-            padding:9rem 0;
-            background:var(--bg-deep);
-        }
-
+        #hours { padding:9rem 0; background:var(--bg-deep); }
         .hours-layout {
-            display:grid;
-            grid-template-columns:1fr 1fr;
+            display:grid; grid-template-columns:1fr 1fr;
             gap:6rem; align-items:center;
         }
-
-        /* Left: info */
-        .hours-info { }
         .hours-info-body {
             font-size:.92rem; line-height:1.9;
             color:var(--cream-dim); font-weight:300;
@@ -334,22 +461,17 @@
             display:inline-flex; align-items:center; gap:.5rem;
             color:var(--gold); text-decoration:none;
             font-size:.78rem; letter-spacing:.14em; text-transform:uppercase;
-            border-bottom:1px solid rgba(201,163,86,.3);
-            padding-bottom:.3rem;
+            border-bottom:1px solid rgba(201,163,86,.3); padding-bottom:.3rem;
             transition:gap .3s, border-color .3s;
         }
         .hours-link:hover { gap:.85rem; border-color:var(--gold); }
-
-        /* Right: schedule cards */
         .hours-cards { display:flex; flex-direction:column; gap:1rem; }
-
         .hours-card {
             display:flex; justify-content:space-between; align-items:center;
             padding:1.6rem 2rem;
-            border:1px solid var(--border);
-            background:var(--bg-card);
+            border:1px solid var(--border); background:var(--bg-card);
             position:relative; overflow:hidden;
-            transition:transform .3s ease, border-color .3s;
+            transition:transform .3s, border-color .3s;
         }
         .hours-card::before {
             content:''; position:absolute; left:0; top:0; bottom:0;
@@ -358,7 +480,6 @@
         }
         .hours-card:hover { transform:translateX(6px); border-color:var(--border-hover); }
         .hours-card:hover::before { width:100%; }
-
         .hours-day {
             font-family:'Cormorant Garamond', serif;
             font-size:1.35rem; font-weight:500;
@@ -369,51 +490,39 @@
             color:var(--gold); position:relative; z-index:1;
         }
         .hours-closed .hours-day,
-        .hours-closed .hours-time {
-            color:var(--cream-dim); opacity:.4;
-        }
+        .hours-closed .hours-time { color:var(--cream-dim); opacity:.4; }
 
         /* ════════════════════════════
            CONTACT
         ════════════════════════════ */
         #contact {
             padding:9rem 0;
-            background:var(--bg-section);
-            position:relative;
+            background:var(--bg-section); position:relative;
         }
         #contact::before {
-            content:''; position:absolute; top:0; left:0; right:0;
-            height:1px;
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
             background:linear-gradient(to right, transparent, var(--gold-dim), transparent);
         }
-
         .contact-layout {
-            display:grid;
-            grid-template-columns:1fr 1fr;
+            display:grid; grid-template-columns:1fr 1fr;
             gap:6rem; align-items:start;
         }
-
         .contact-items { display:flex; flex-direction:column; gap:2.2rem; margin-top:2.5rem; }
-
         .contact-item { display:flex; gap:1.4rem; align-items:flex-start; }
-
         .citem-icon {
             width:48px; height:48px; flex-shrink:0;
             border:1px solid var(--border);
-            display:flex; align-items:center; justify-content:center;
-            font-size:1.1rem;
+            display:flex; align-items:center; justify-content:center; font-size:1.1rem;
             transition:border-color .3s, background .3s;
         }
         .contact-item:hover .citem-icon {
-            border-color:var(--gold);
-            background:rgba(201,163,86,.08);
+            border-color:var(--gold); background:rgba(201,163,86,.08);
         }
         .citem-label {
             font-size:.63rem; letter-spacing:.22em; text-transform:uppercase;
             color:var(--gold-dim); margin-bottom:.45rem;
         }
         .citem-value { font-size:.95rem; color:var(--cream); line-height:1.55; }
-
         .contact-wa-btn {
             display:inline-flex; align-items:center; gap:1rem;
             padding:1.2rem 2.5rem; margin-top:3rem;
@@ -429,29 +538,22 @@
             transform:translateY(-3px);
             box-shadow:0 12px 36px rgba(37,211,102,.1);
         }
-
-        /* Map placeholder */
         .contact-map {
-            background:var(--bg-card);
-            border:1px solid var(--border);
+            background:var(--bg-card); border:1px solid var(--border);
             min-height:420px;
             display:flex; flex-direction:column;
             align-items:center; justify-content:center;
-            gap:1.2rem; text-align:center;
-            padding:3rem; position:relative; overflow:hidden;
+            gap:1.2rem; text-align:center; padding:3rem;
+            position:relative; overflow:hidden;
         }
         .contact-map::before {
             content:''; position:absolute; inset:0;
             background:radial-gradient(ellipse at 50% 40%, rgba(201,163,86,.05), transparent 70%);
         }
-        .map-pin {
-            font-size:3rem; position:relative; z-index:1;
-            animation:leafDrift 3.5s ease-in-out infinite;
-        }
+        .map-pin { font-size:3rem; position:relative; z-index:1; animation:leafDrift 3.5s ease-in-out infinite; }
         .map-name {
             font-family:'Cormorant Garamond', serif;
-            font-size:1.5rem; color:var(--cream);
-            position:relative; z-index:1;
+            font-size:1.5rem; color:var(--cream); position:relative; z-index:1;
         }
         .map-addr {
             font-size:.85rem; color:var(--cream-dim);
@@ -461,9 +563,8 @@
             display:inline-flex; align-items:center; gap:.5rem;
             color:var(--gold); text-decoration:none;
             font-size:.75rem; letter-spacing:.14em; text-transform:uppercase;
-            border-bottom:1px solid rgba(201,163,86,.3);
-            padding-bottom:.2rem; margin-top:.8rem;
-            position:relative; z-index:1;
+            border-bottom:1px solid rgba(201,163,86,.3); padding-bottom:.2rem;
+            margin-top:.8rem; position:relative; z-index:1;
             transition:gap .3s, border-color .3s;
         }
         .map-link:hover { gap:.8rem; border-color:var(--gold); }
@@ -473,45 +574,30 @@
         ════════════════════════════ */
         footer {
             padding:5rem 0 3rem;
-            background:#040B03;
-            border-top:1px solid var(--border);
+            background:#040B03; border-top:1px solid var(--border);
         }
-
         .footer-grid {
-            display:grid;
-            grid-template-columns:2fr 1fr 1fr;
+            display:grid; grid-template-columns:2fr 1fr 1fr;
             gap:4rem; margin-bottom:4rem;
         }
-
         .footer-brand {
             font-family:'Cormorant Garamond', serif;
             font-size:2.2rem; font-weight:600;
-            color:var(--cream); letter-spacing:.05em;
-            margin-bottom:1.1rem;
+            color:var(--cream); letter-spacing:.05em; margin-bottom:1.1rem;
         }
         .footer-brand em { font-style:italic; color:var(--gold); }
-
         .footer-desc {
-            font-size:.86rem; line-height:1.85;
-            color:var(--cream-dim); font-weight:300;
+            font-size:.86rem; line-height:1.85; color:var(--cream-dim); font-weight:300;
         }
-
         .footer-col-title {
             font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
             color:var(--gold-dim); margin-bottom:1.6rem;
         }
-        .footer-col-body {
-            font-size:.84rem; line-height:2.1; color:var(--cream-dim);
-        }
-        .footer-col-body a {
-            color:var(--cream-dim); text-decoration:none;
-            transition:color .3s;
-        }
+        .footer-col-body { font-size:.84rem; line-height:2.1; color:var(--cream-dim); }
+        .footer-col-body a { color:var(--cream-dim); text-decoration:none; transition:color .3s; }
         .footer-col-body a:hover { color:var(--gold); }
-
         .footer-bottom {
-            border-top:1px solid var(--border);
-            padding-top:2rem;
+            border-top:1px solid var(--border); padding-top:2rem;
             display:flex; justify-content:space-between; align-items:center;
             font-size:.72rem; color:var(--cream-dim); opacity:.5;
         }
@@ -521,25 +607,21 @@
         ════════════════════════════ */
         .wa-float {
             position:fixed; bottom:2rem; right:2rem;
-            z-index:999;
-            display:flex; align-items:center; gap:.9rem;
+            z-index:999; display:flex; align-items:center; gap:.9rem;
         }
         .wa-float-tooltip {
             background:var(--bg-card); border:1px solid var(--border);
-            padding:.6rem 1.2rem;
-            font-size:.76rem; color:var(--cream);
+            padding:.6rem 1.2rem; font-size:.76rem; color:var(--cream);
             white-space:nowrap; pointer-events:none;
             opacity:0; transform:translateX(8px);
             transition:opacity .3s, transform .3s;
         }
-        .wa-float:hover .wa-float-tooltip {
-            opacity:1; transform:translateX(0);
-        }
+        .wa-float:hover .wa-float-tooltip { opacity:1; transform:translateX(0); }
         .wa-float-btn {
             width:56px; height:56px; border-radius:50%;
             background:var(--green-wa);
             display:flex; align-items:center; justify-content:center;
-            color:#fff; text-decoration:none; font-size:1.5rem;
+            color:#fff; text-decoration:none;
             box-shadow:0 4px 22px rgba(37,211,102,.35);
             animation:waPulse 2.8s ease-in-out infinite;
             transition:transform .3s, box-shadow .3s; flex-shrink:0;
@@ -550,12 +632,14 @@
         }
 
         /* ════════════════════════════
-           RESPONSIVE
+           RESPONSIVE — TABLET
         ════════════════════════════ */
         @media (max-width:1100px) {
-            #nav, #nav.scrolled { padding-left:2.5rem; padding-right:2.5rem; }
+            #nav, #nav.scrolled { padding-left:2rem; padding-right:2rem; }
             .nav-links { display:none; }
+            .nav-toggle { display:flex; }
             .section-wrap { padding:0 2.5rem; }
+            .topbar-wrap { padding:0 2rem; }
 
             .services-grid { grid-template-columns:repeat(2,1fr); }
             .svc-card:nth-child(1),
@@ -563,28 +647,97 @@
 
             .hours-layout { grid-template-columns:1fr; gap:3.5rem; }
             .contact-layout { grid-template-columns:1fr; gap:3.5rem; }
-
             .footer-grid { grid-template-columns:1fr 1fr; gap:3rem; }
+
+            /* Animals: scale down side animals on tablet */
+            .h-dog { width:100px; }
+            .h-cat { width:84px; }
         }
 
+        /* ════════════════════════════
+           RESPONSIVE — MOBILE
+        ════════════════════════════ */
         @media (max-width:640px) {
-            .section-wrap { padding:0 1.5rem; }
-            #services, #hours, #contact { padding:6rem 0; }
-            footer { padding:4rem 0 2.5rem; }
+            :root { --topbar-h: 46px; }
+
+            /* Topbar: stack on mobile */
+            .topbar-wrap {
+                padding:0 1.2rem; gap:1rem;
+                justify-content:center;
+            }
+            .topbar-sep { display:none; }
+            .topbar-item { font-size:.65rem; }
+            .topbar-item:last-child { /* hide email label, keep icon */  }
+            .topbar-item .topbar-label { display:none; }
+
+            #nav { padding:1.2rem 1.5rem; }
+            #nav.scrolled { padding:.9rem 1.5rem; }
+
+            /* Mobile menu offset */
+            .nav-mobile { top:calc(var(--topbar-h) + 52px); }
+
+            #hero {
+                padding-top:calc(var(--topbar-h) + 70px);
+                min-height:100svh;
+            }
+
+            .hero-title { font-size:clamp(3.2rem, 16vw, 6rem); }
+            .hero-tagline { font-size:1.1rem; }
+            .hero-cta { padding:.95rem 2rem; font-size:.72rem; }
+
+            /* Hide side animals on small screens, keep paw prints + birds */
+            .h-dog, .h-cat { display:none; }
+            /* Fewer paws on mobile */
+            .h-paw:nth-child(n+7) { display:none; }
+
+            .section-wrap { padding:0 1.4rem; }
+            #services, #hours, #contact { padding:5.5rem 0; }
+            footer { padding:3.5rem 0 2.5rem; }
 
             .services-grid { grid-template-columns:1fr; }
             .footer-grid { grid-template-columns:1fr; gap:2.5rem; }
+            .footer-bottom { flex-direction:column; gap:.5rem; text-align:center; }
 
-            .footer-bottom {
-                flex-direction:column; gap:.5rem; text-align:center;
-            }
+            .hours-card { padding:1.2rem 1.4rem; }
+            .hours-day { font-size:1.15rem; }
+
+            .contact-map { min-height:300px; padding:2rem; }
+
             .wa-float-tooltip { display:none; }
+            .wa-float { bottom:1.5rem; right:1.5rem; }
+        }
+
+        /* Extra small */
+        @media (max-width:380px) {
+            .hero-title { font-size:3rem; }
+            .topbar-item { font-size:.6rem; }
         }
     </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
+<!-- ══ TOP BAR ══ -->
+<div id="topbar">
+    <div class="topbar-wrap">
+        <a href="tel:4423150228" class="topbar-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 9.84 19.79 19.79 0 01.36 1.18 2 2 0 012.33 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.7 7.65a16 16 0 006.29 6.29l1-.95a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <span class="topbar-label">442 315 0228</span>
+            <span class="topbar-label-mobile" style="display:none">442 315 0228</span>
+        </a>
+        <div class="topbar-sep"></div>
+        <a href="mailto:vetcenter@qro.com" class="topbar-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span class="topbar-label">vetcenter@qro.com</span>
+        </a>
+    </div>
+</div>
+
+<!-- ══ NAV ══ -->
 <nav id="nav">
     <a href="#" class="nav-logo">Vet <em>Center</em></a>
     <ul class="nav-links">
@@ -592,22 +745,113 @@
         <li><a href="#hours">Horarios</a></li>
         <li><a href="#contact">Contacto</a></li>
     </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+    </button>
 </nav>
 
-<!-- ── HERO ── -->
-<section id="hero">
-    <div class="hero-bg">
-        <div class="hero-leaf"></div>
-        <div class="hero-leaf"></div>
-    </div>
+<!-- Mobile menu -->
+<ul class="nav-mobile" id="navMobile">
+    <li><a href="#services" class="mobile-link">Servicios</a></li>
+    <li><a href="#hours"    class="mobile-link">Horarios</a></li>
+    <li><a href="#contact"  class="mobile-link">Contacto</a></li>
+</ul>
 
+<!-- ══ HERO ══ -->
+<section id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- ── Animated animals layer ── -->
+    <div class="hero-animals">
+
+        <!-- 10 floating paw prints -->
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+        <div class="h-paw"><svg viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="20" cy="21" rx="11" ry="13"/><ellipse cx="50" cy="13" rx="13" ry="15"/><ellipse cx="80" cy="21" rx="11" ry="13"/><ellipse cx="11" cy="48" rx="10" ry="12"/><ellipse cx="89" cy="48" rx="10" ry="12"/><path d="M50 40C28 40 17 56 17 70C17 86 33 95 50 95C67 95 83 86 83 70C83 56 72 40 50 40Z"/></svg></div>
+
+        <!-- Dog silhouette (seated, side view) -->
+        <div class="h-dog">
+            <svg viewBox="0 0 150 165" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <!-- body -->
+                <ellipse cx="68" cy="105" rx="44" ry="32"/>
+                <!-- head -->
+                <circle cx="106" cy="68" r="26"/>
+                <!-- floppy ear -->
+                <ellipse cx="96" cy="48" rx="12" ry="20" transform="rotate(-12 96 48)"/>
+                <!-- snout -->
+                <ellipse cx="127" cy="75" rx="14" ry="9"/>
+                <!-- nose -->
+                <circle cx="138" cy="72" r="4.5"/>
+                <!-- eye -->
+                <circle cx="113" cy="61" r="4"/>
+                <!-- front left leg -->
+                <rect x="78"  y="130" width="12" height="32" rx="6"/>
+                <!-- front right leg -->
+                <rect x="94"  y="130" width="12" height="32" rx="6"/>
+                <!-- back left leg -->
+                <rect x="36"  y="126" width="12" height="35" rx="6"/>
+                <!-- back right leg -->
+                <rect x="52"  y="126" width="12" height="35" rx="6"/>
+                <!-- tail -->
+                <path d="M26 98 Q2 75 10 52 Q14 44 20 56 Q12 74 26 98Z"/>
+            </svg>
+        </div>
+
+        <!-- Cat silhouette (sitting, front-ish view) -->
+        <div class="h-cat">
+            <svg viewBox="0 0 115 175" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <!-- body -->
+                <ellipse cx="57" cy="120" rx="36" ry="38"/>
+                <!-- head -->
+                <circle cx="57" cy="60" r="28"/>
+                <!-- ear left -->
+                <polygon points="34,44 26,16 48,40"/>
+                <!-- ear right -->
+                <polygon points="80,44 88,16 66,40"/>
+                <!-- eyes -->
+                <ellipse cx="44" cy="57" rx="7" ry="8"/>
+                <ellipse cx="70" cy="57" rx="7" ry="8"/>
+                <!-- pupil slits -->
+                <ellipse cx="44" cy="57" rx="2.5" ry="7" fill="#070E06"/>
+                <ellipse cx="70" cy="57" rx="2.5" ry="7" fill="#070E06"/>
+                <!-- nose -->
+                <polygon points="57,67 52,72 62,72"/>
+                <!-- front paws -->
+                <rect x="41" y="148" width="13" height="24" rx="6"/>
+                <rect x="60" y="148" width="13" height="24" rx="6"/>
+                <!-- tail curl -->
+                <path d="M22 140 Q-10 128 -5 98 Q0 74 18 88 Q8 108 22 140Z"/>
+            </svg>
+        </div>
+
+        <!-- Birds flying across -->
+        <div class="h-bird">
+            <svg viewBox="0 0 90 45" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 20C33 7 10 10 0 16C13 18 29 19 45 20C61 19 77 18 90 16C80 10 57 7 45 20Z"/>
+                <path d="M45 20C38 28 42 36 45 32C48 36 52 28 45 20Z"/>
+            </svg>
+        </div>
+        <div class="h-bird-2">
+            <svg viewBox="0 0 90 45" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M45 20C33 7 10 10 0 16C13 18 29 19 45 20C61 19 77 18 90 16C80 10 57 7 45 20Z"/>
+                <path d="M45 20C38 28 42 36 45 32C48 36 52 28 45 20Z"/>
+            </svg>
+        </div>
+
+    </div><!-- /hero-animals -->
+
+    <!-- ── Hero text ── -->
     <div class="hero-content">
         <p class="hero-eyebrow">Clínica Veterinaria &nbsp;·&nbsp; Zakia, Querétaro</p>
-
         <h1 class="hero-title">Vet <em>Center</em></h1>
-
         <p class="hero-tagline">Medicina de excelencia.<br>Cuidado con alma.</p>
-
         <a href="https://wa.me/524423150228?text=Hola%2C+vi+su+p%C3%A1gina+web+y+me+gustar%C3%ADa+informaci%C3%B3n+acerca+de+Vet+Center"
            class="hero-cta" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -623,7 +867,7 @@
     </div>
 </section>
 
-<!-- ── SERVICES ── -->
+<!-- ══ SERVICES ══ -->
 <section id="services">
     <div class="section-wrap">
         <header class="services-header reveal">
@@ -631,74 +875,63 @@
             <h2 class="section-heading">Atención integral<br>para tu compañero</h2>
             <div class="section-rule"></div>
         </header>
-
         <div class="services-grid">
-
             <article class="svc-card reveal">
                 <span class="svc-icon">🩺</span>
                 <h3 class="svc-name">Consulta General</h3>
                 <p class="svc-desc">Evaluación clínica completa del estado de salud de tu mascota. Diagnóstico preciso, atención preventiva y acompañamiento personalizado en cada etapa de su vida.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">💉</span>
                 <h3 class="svc-name">Vacunación</h3>
                 <p class="svc-desc">Esquemas de vacunación completos, adaptados a la especie, raza y estilo de vida de tu mascota para una protección óptima y duradera.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">⚕️</span>
                 <h3 class="svc-name">Cirugía</h3>
                 <p class="svc-desc">Procedimientos quirúrgicos de alta precisión — desde esterilizaciones hasta intervenciones de mayor complejidad — con los más estrictos estándares de bioseguridad.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">✂️</span>
                 <h3 class="svc-name">Estética &amp; Grooming</h3>
                 <p class="svc-desc">Servicio de grooming profesional: baño especializado, corte de pelaje, limpieza de oídos y arreglo de uñas con productos de primera calidad.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">🚨</span>
                 <h3 class="svc-name">Urgencias</h3>
                 <p class="svc-desc">Atención prioritaria para situaciones de emergencia durante nuestro horario de consulta. Respuesta inmediata y personal capacitado cuando más lo necesitas.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">🔬</span>
                 <h3 class="svc-name">Laboratorio Clínico</h3>
                 <p class="svc-desc">Análisis clínicos completos: biometría hemática, química sanguínea, urianálisis y más. Resultados rápidos para un diagnóstico oportuno y certero.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">🩻</span>
                 <h3 class="svc-name">Radiografías</h3>
                 <p class="svc-desc">Estudios radiológicos de alta resolución para diagnóstico preciso de lesiones óseas, alteraciones torácicas, abdominales y más.</p>
                 <div class="svc-accent"></div>
             </article>
-
             <article class="svc-card reveal">
                 <span class="svc-icon">🏥</span>
                 <h3 class="svc-name">Hospitalización</h3>
                 <p class="svc-desc">Área de hospitalización diseñada para el bienestar y recuperación de tu mascota, con monitoreo constante y cuidado profesional durante todo el proceso.</p>
                 <div class="svc-accent"></div>
             </article>
-
         </div>
     </div>
 </section>
 
-<!-- ── HOURS ── -->
+<!-- ══ HOURS ══ -->
 <section id="hours">
     <div class="section-wrap">
         <div class="hours-layout">
-
             <div class="hours-info reveal">
                 <p class="section-kicker">Horarios de Atención</p>
                 <h2 class="section-heading">Aquí cuando<br>nos necesitas</h2>
@@ -713,7 +946,6 @@
                     Agendar una cita &rarr;
                 </a>
             </div>
-
             <div class="hours-cards reveal">
                 <div class="hours-card">
                     <span class="hours-day">Lunes &ndash; Viernes</span>
@@ -728,12 +960,11 @@
                     <span class="hours-time">Cerrado</span>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
 
-<!-- ── CONTACT ── -->
+<!-- ══ CONTACT ══ -->
 <section id="contact">
     <div class="section-wrap">
         <header class="reveal">
@@ -741,12 +972,9 @@
             <h2 class="section-heading">Encuéntranos</h2>
             <div class="section-rule"></div>
         </header>
-
         <div class="contact-layout">
-
             <div>
                 <div class="contact-items">
-
                     <div class="contact-item reveal">
                         <div class="citem-icon">📍</div>
                         <div>
@@ -754,7 +982,6 @@
                             <p class="citem-value">Paseos de Zakia Pte. 4300, Local 2<br>76269 Zakia, Querétaro</p>
                         </div>
                     </div>
-
                     <div class="contact-item reveal">
                         <div class="citem-icon">📞</div>
                         <div>
@@ -762,7 +989,13 @@
                             <p class="citem-value">442 315 0228</p>
                         </div>
                     </div>
-
+                    <div class="contact-item reveal">
+                        <div class="citem-icon">✉️</div>
+                        <div>
+                            <p class="citem-label">Correo</p>
+                            <p class="citem-value">vetcenter@qro.com</p>
+                        </div>
+                    </div>
                     <div class="contact-item reveal">
                         <div class="citem-icon">🕐</div>
                         <div>
@@ -770,9 +1003,7 @@
                             <p class="citem-value">Lun – Vie: 10:30 AM – 7:40 PM<br>Sábado: 10:30 AM – 6:00 PM</p>
                         </div>
                     </div>
-
                 </div>
-
                 <a href="https://wa.me/524423150228?text=Hola%2C+vi+su+p%C3%A1gina+web+y+me+gustar%C3%ADa+informaci%C3%B3n+acerca+de+Vet+Center"
                    class="contact-wa-btn reveal" target="_blank" rel="noopener">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -781,26 +1012,21 @@
                     Escribir por WhatsApp
                 </a>
             </div>
-
             <div class="contact-map reveal">
                 <div class="map-pin">📍</div>
                 <p class="map-name">Vet Center</p>
                 <p class="map-addr">Paseos de Zakia Pte. 4300, Local 2<br>76269 Zakia, Querétaro, México</p>
                 <a href="https://maps.google.com/?q=Paseos+de+Zakia+Pte+4300+Local+2+Zakia+Queretaro+Mexico"
-                   class="map-link" target="_blank" rel="noopener">
-                    Cómo llegar &rarr;
-                </a>
+                   class="map-link" target="_blank" rel="noopener">Cómo llegar &rarr;</a>
             </div>
-
         </div>
     </div>
 </section>
 
-<!-- ── FOOTER ── -->
+<!-- ══ FOOTER ══ -->
 <footer>
     <div class="section-wrap">
         <div class="footer-grid">
-
             <div>
                 <p class="footer-brand">Vet <em>Center</em></p>
                 <p class="footer-desc">
@@ -809,7 +1035,6 @@
                     ciencia y un profundo amor por los animales.
                 </p>
             </div>
-
             <div>
                 <p class="footer-col-title">Horarios</p>
                 <div class="footer-col-body">
@@ -818,20 +1043,16 @@
                     <span style="opacity:.45">Domingo: Cerrado</span>
                 </div>
             </div>
-
             <div>
                 <p class="footer-col-title">Contacto</p>
                 <div class="footer-col-body">
                     Paseos de Zakia Pte. 4300<br>
                     Local 2, Zakia, Qro. 76269<br><br>
-                    <a href="https://wa.me/524423150228?text=Hola%2C+vi+su+p%C3%A1gina+web+y+me+gustar%C3%ADa+informaci%C3%B3n+acerca+de+Vet+Center">
-                        442 315 0228
-                    </a>
+                    <a href="tel:4423150228">442 315 0228</a><br>
+                    <a href="mailto:vetcenter@qro.com">vetcenter@qro.com</a>
                 </div>
             </div>
-
         </div>
-
         <div class="footer-bottom">
             <span>&copy; 2025 Vet Center &mdash; Todos los derechos reservados</span>
             <span>Zakia, Querétaro &middot; México</span>
@@ -839,7 +1060,7 @@
     </div>
 </footer>
 
-<!-- ── FLOATING WHATSAPP ── -->
+<!-- ══ FLOATING WA ══ -->
 <div class="wa-float">
     <div class="wa-float-tooltip">Escríbenos ahora</div>
     <a href="https://wa.me/524423150228?text=Hola%2C+vi+su+p%C3%A1gina+web+y+me+gustar%C3%ADa+informaci%C3%B3n+acerca+de+Vet+Center"
@@ -854,42 +1075,51 @@
     /* ── Navbar scroll ── */
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 70);
-    }, { passive: true });
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive:true });
 
-    /* ── Scroll reveal with stagger per group ── */
-    const revealEls = document.querySelectorAll('.reveal');
+    /* ── Hamburger menu ── */
+    const toggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('navMobile');
 
+    toggle.addEventListener('click', () => {
+        const open = toggle.classList.toggle('open');
+        mobileMenu.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            toggle.classList.remove('open');
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+
+    /* ── Scroll reveal with stagger ── */
     const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const delay = parseInt(el.dataset.delay || '0', 10);
-            setTimeout(() => el.classList.add('on'), delay);
-            io.unobserve(el);
+            const delay = parseInt(entry.target.dataset.delay || '0', 10);
+            setTimeout(() => entry.target.classList.add('on'), delay);
+            io.unobserve(entry.target);
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold:0.1, rootMargin:'0px 0px -60px 0px' });
 
-    /* Stagger service cards */
-    document.querySelectorAll('.svc-card.reveal').forEach((card, i) => {
-        card.dataset.delay = i * 90;
-    });
+    document.querySelectorAll('.svc-card.reveal').forEach((c, i) => c.dataset.delay = i * 85);
+    document.querySelectorAll('.contact-item.reveal').forEach((c, i) => c.dataset.delay = i * 100);
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    /* Stagger contact items */
-    document.querySelectorAll('.contact-item.reveal').forEach((item, i) => {
-        item.dataset.delay = i * 110;
-    });
-
-    revealEls.forEach(el => io.observe(el));
-
-    /* ── Smooth anchor offset for fixed nav ── */
+    /* ── Smooth anchor scroll (offset for topbar + nav) ── */
     document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', e => {
             const target = document.querySelector(link.getAttribute('href'));
             if (!target) return;
             e.preventDefault();
-            const offset = target.getBoundingClientRect().top + window.scrollY - 90;
-            window.scrollTo({ top: offset, behavior: 'smooth' });
+            const topbarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'));
+            const navH = nav.offsetHeight;
+            const offset = target.getBoundingClientRect().top + window.scrollY - topbarH - navH - 16;
+            window.scrollTo({ top: offset, behavior:'smooth' });
         });
     });
 </script>
